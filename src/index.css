@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/manrope';
+
+/* ──────────────────────────────────────────────────────────────
+   PolitIQ design tokens
+   Navy base, cyan as the single signal colour, royal blue as support.
+   Radii are deliberately small: this is an instrument, not a toy.
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Manrope Variable', 'Geist Variable', ui-sans-serif, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+
+  --color-ink-950: #050f1d;
+  --color-ink-900: #071426; /* primary background */
+  --color-ink-850: #0a1829;
+  --color-ink-800: #0d1b2a; /* secondary background */
+  --color-ink-750: #102236;
+  --color-ink-700: #142a42;
+  --color-ink-600: #1c3653;
+  --color-ink-500: #2a4566;
+
+  --color-signal: #00c2ff; /* electric cyan */
+  --color-signal-dim: #0a8fbd;
+  --color-royal: #4169e1;
+
+  --color-fg: #f5f7fa;
+  --color-fg-muted: #9baabd;
+  --color-fg-subtle: #6b7d93;
+
+  --color-ok: #22c55e;
+  --color-warn: #f59e0b;
+  --color-bad: #ef4444;
+
+  /* light "paper" surfaces used for briefs, reports and editorial blocks */
+  --color-paper: #f5f7fa;
+  --color-paper-2: #e9edf3;
+  --color-paper-line: #d5dce6;
+  --color-paper-ink: #071426;
+  --color-paper-muted: #4a5b72;
+
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --line: rgb(155 170 189 / 0.12);
+    --line-strong: rgb(155 170 189 / 0.22);
+  }
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    background: var(--color-ink-900);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: rgb(0 194 255 / 0.3);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 2px;
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-600) transparent;
+  }
+}
+
+@layer components {
+  .hairline {
+    border-color: var(--line);
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-fg-subtle);
+  }
+  /* The faint coordinate grid used behind the hero and map surfaces */
+  .grid-field {
+    background-image:
+      linear-gradient(to right, rgb(155 170 189 / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(155 170 189 / 0.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .scan-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgb(155 170 189 / 0.06) 0%,
+      rgb(155 170 189 / 0.14) 50%,
+      rgb(155 170 189 / 0.06) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes ping-soft {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ping-soft {
+  animation: ping-soft 2.2s var(--ease-out-quart) infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.dash-flow {
+  stroke-dasharray: 3 7;
+  animation: dash-flow 2.4s linear infinite;
+}
+.ticker-track {
+  animation: ticker 60s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .ping-soft,
+  .dash-flow,
+  .ticker-track,
+  .scan-shimmer {
+    animation: none !important;
+  }
+}
+
+/* Recharts: keep axes recessive and remove default focus rectangles */
+.recharts-wrapper:focus,
+.recharts-surface:focus,
+.recharts-sector:focus,
+.recharts-rectangle:focus {
+  outline: none;
+}
+.recharts-cartesian-axis-tick-value {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+}

@@ -1,0 +1,5 @@
+node_modules
+dist
+lok_sabha_dataset
+.git
+*.log

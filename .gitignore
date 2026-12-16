@@ -1,0 +1,6 @@
+node_modules
+dist
+*.local
+# Source database (57 MB, licence-restricted); regenerate public/data with npm run data
+lok_sabha_dataset/
+*.tsbuildinfo
